@@ -1,0 +1,6 @@
+{
+  "name": "Blue Pay",
+  "description": "Premium live sports streaming platform with 30-day VIP membership, card/eZ Cash/receipt payments, bilingual Sinhala/English AI support, and admin control center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

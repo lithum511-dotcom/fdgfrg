@@ -1,0 +1,234 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Blue Pay user account, preferences, and read-only VIP status mirror.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "emailVerified": { "type": "boolean" },
+        "language": { "type": "string", "enum": ["si", "en"] },
+        "role": { "type": "string", "enum": ["USER", "ADMIN"] },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"] },
+        "vipStatus": { "type": "string", "enum": ["NONE", "ACTIVE", "EXPIRED", "PENDING", "SUSPENDED", "CANCELLED"] },
+        "vipExpiresAtMs": { "type": "integer" },
+        "notificationsEnabled": { "type": "boolean" },
+        "matchAlertsEnabled": { "type": "boolean" },
+        "vipAlertsEnabled": { "type": "boolean" },
+        "deletionRequested": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submit FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Submit FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "email", "emailVerified", "language", "role", "accountStatus", "vipStatus", "vipExpiresAtMs", "notificationsEnabled", "matchAlertsEnabled", "vipAlertsEnabled", "deletionRequested", "createdAt", "updatedAt"]
+    },
+    "MatchEvent": {
+      "title": "MatchEvent",
+      "description": "Authorized sports broadcast event managed by admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "titleSi": { "type": "string" },
+        "sport": { "type": "string", "enum": ["CRICKET", "FOOTBALL", "BASKETBALL", "TENNIS", "VOLLEYBALL", "OTHER"] },
+        "teams": { "type": "string" },
+        "league": { "type": "string" },
+        "venue": { "type": "string" },
+        "status": { "type": "string", "enum": ["LIVE", "UPCOMING", "COMPLETED"] },
+        "scheduledAtLabel": { "type": "string" },
+        "startEpochMs": { "type": "integer" },
+        "thumbnailKey": { "type": "string" },
+        "streamUrl": { "type": "string" },
+        "streamType": { "type": "string", "enum": ["HLS", "DASH", "SAMPLE_HLS"] },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "requiresVip": { "type": "boolean" },
+        "sampleStream": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "titleSi", "sport", "teams", "league", "venue", "status", "scheduledAtLabel", "startEpochMs", "thumbnailKey", "streamUrl", "streamType", "featured", "published", "requiresVip", "sampleStream", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "LKR 50.00 Blue Pay VIP payment request or receipt submission awaiting verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "planId": { "type": "string", "enum": ["BLUE_PAY_VIP_30D"] },
+        "amountLkr": { "type": "integer" },
+        "currency": { "type": "string", "enum": ["LKR"] },
+        "method": { "type": "string", "enum": ["CARD", "EZ_CASH", "RECEIPT_UPLOAD"] },
+        "referenceCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "PROCESSING", "SUCCESS", "FAILED", "CANCELLED", "REJECTED", "REFUNDED"] },
+        "receiptFileName": { "type": "string" },
+        "receiptMimeType": { "type": "string" },
+        "receiptBase64": { "type": "string" },
+        "note": { "type": "string" },
+        "adminNote": { "type": "string" },
+        "reviewedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "userEmail", "planId", "amountLkr", "currency", "method", "referenceCode", "status", "createdAt", "updatedAt"]
+    },
+    "Membership": {
+      "title": "Membership",
+      "description": "Server/admin authoritative 30-day Blue Pay VIP entitlement record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "planId": { "type": "string", "enum": ["BLUE_PAY_VIP_30D"] },
+        "planName": { "type": "string" },
+        "amountLkr": { "type": "integer" },
+        "currency": { "type": "string", "enum": ["LKR"] },
+        "startAtMs": { "type": "integer" },
+        "expiresAtMs": { "type": "integer" },
+        "lastPaymentId": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "EXPIRED", "PENDING", "SUSPENDED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planId", "planName", "amountLkr", "currency", "startAtMs", "expiresAtMs", "lastPaymentId", "status", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Sports updates and service notices published by admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "titleSi": { "type": "string" },
+        "body": { "type": "string" },
+        "bodySi": { "type": "string" },
+        "category": { "type": "string", "enum": ["MATCH", "VIP", "SERVICE", "PAYMENT"] },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "titleSi", "body", "bodySi", "category", "published", "createdAt", "updatedAt"]
+    },
+    "WatchHistoryEntry": {
+      "title": "WatchHistoryEntry",
+      "description": "Per-user continue watching entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "matchId": { "type": "string" },
+        "matchTitle": { "type": "string" },
+        "sport": { "type": "string" },
+        "thumbnailKey": { "type": "string" },
+        "positionMs": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "matchId", "matchTitle", "sport", "thumbnailKey", "positionMs", "durationMs", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app user notification item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["LIVE_MATCH", "UPCOMING_MATCH", "VIP_ACTIVE", "VIP_EXPIRING", "PAYMENT_PENDING", "PAYMENT_SUCCESS", "PAYMENT_REJECTED", "SERVICE"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "read", "createdAt"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Persistent bilingual BLUE PAY AI chat message.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sender": { "type": "string", "enum": ["USER", "AI"] },
+        "text": { "type": "string" },
+        "language": { "type": "string", "enum": ["si", "en"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sender", "text", "language", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Escalated customer support ticket reviewed by admins.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED"] },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable record of sensitive administrator actions.",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetCollection": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "adminEmail", "action", "targetCollection", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles isolated to owner and admins."
+    },
+    "/admins/{adminId}": {
+      "schema": "string",
+      "description": "Trusted admin allowlist documents."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchEvent" },
+      "description": "Sports match catalog and authorized stream configurations."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Card, eZ Cash, and receipt upload payment transactions."
+    },
+    "/memberships/{userId}": {
+      "schema": { "$ref": "#/entities/Membership" },
+      "description": "Authoritative 30-day Blue Pay VIP entitlements."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Published service and sports announcements."
+    },
+    "/users/{userId}/watchHistory/{matchId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryEntry" },
+      "description": "Per-user continue watching progress."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Per-user notification inbox."
+    },
+    "/users/{userId}/supportChats/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Persistent BLUE PAY AI conversation history."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Escalated support tickets."
+    },
+    "/adminAuditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Immutable admin audit trail."
+    }
+  }
+}
